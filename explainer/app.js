@@ -7,11 +7,10 @@
 // berekende kansen voor de voorbeeldfoto's en schakelt uploads en schuifjes uit.
 
 import { preprocess, toRGB, brightness, boxBlur, MEAN, STD, DARK, REFERENCE_WIDTH } from './preprocess.js?v=2026-11-02';
-import { STRINGS, HTML_EN, ATTR_EN, NOTES_EN } from './i18n.js?v=2026-12-08n';
+import { STRINGS, HTML_EN, ATTR_EN, NOTES_EN } from './i18n.js?v=2026-12-08o';
 
 const GAME = document.body.dataset.page === 'spel';
 
-const ORT_VERSION = '1.20.1';
 const MAX_UPLOAD_BYTES = 20e6;
 const MAX_SIDE = 1024; // grote uploads eerst verkleinen, anders wordt het schalen traag
 const ROUNDS = 8;
@@ -1406,7 +1405,7 @@ async function loadModels() {
   setStatus('loading');
   try {
     if (!window.ort) throw new Error('ONNX Runtime Web niet geladen');
-    ort.env.wasm.wasmPaths = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/`;
+    ort.env.wasm.wasmPaths = new URL('vendor/', import.meta.url).href;
     ort.env.wasm.numThreads = 1;
     const sessions = await Promise.all(MODELS.map((m) => ort.InferenceSession.create(`model/${m.id}.onnx`)));
     state.sessions = Object.fromEntries(MODELS.map((m, i) => [m.id, sessions[i]]));

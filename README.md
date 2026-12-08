@@ -2,6 +2,8 @@
 
 A personal project: a game and interactive explainer about how image classifiers sort waste, and where they go wrong. You sort photos into the Dutch bins yourself, then see what three models chose: **DABI 1.1** and **DABI 1.2** (Does AI Bin It, a compact CNN trained from scratch) and a pretrained **MobileNetV3-Small** for comparison. Everything runs in the browser.
 
+**Play it: <https://does-ai-bin-it.pages.dev>**
+
 ## What's on the site
 
 **The game (`index.html`, shown first).** Eight test photos and the four Dutch bins: paper and cardboard, glass, PMD and residual waste. Pick a bin, then see what each model chose. The end screen has a podium and an overview per photo. You can also upload your own photo.
@@ -80,8 +82,8 @@ In most Dutch municipalities plastic and metal (cans) go together in the PMD bin
 
 ## In the browser
 
-- **ONNX Runtime Web** (`onnxruntime-web@1.20.1` from jsDelivr): no backend, works on any static host.
-- **Everything stays local.** An uploaded photo never leaves the browser.
+- **ONNX Runtime Web** (`onnxruntime-web` 1.20.1, CPU build, in `explainer/vendor/`): no backend, works on any static host.
+- **Everything stays local.** An uploaded photo never leaves the browser. The site sets no cookies and loads nothing from third parties: the font is in `explainer/vendor/` too.
 - **Fallback**: precomputed predictions for the sample photos, for when ONNX Runtime doesn't load. Uploads don't work then, and the page says so.
 - **Verified against Python**:
   - PyTorch and ONNX give the same prediction on all 380 test photos. The largest probability difference is 8.3·10⁻⁷ (DABI 1.1), 1.0·10⁻⁶ (DABI 1.2) and 7.6·10⁻⁶ (MobileNet).
@@ -95,7 +97,7 @@ In most Dutch municipalities plastic and metal (cans) go together in the PMD bin
 ```
 index.html            the game, shown first (Dutch text; English lives in explainer/i18n.js)
 explainer.html        the explainer: how DABI sees, data, results, lab, Responsible AI
-explainer/            app.js, preprocess.js, i18n.js, styles.css, data/web.json
+explainer/            app.js, preprocess.js, i18n.js, styles.css, data/web.json, vendor/ (ONNX Runtime Web, JetBrains Mono)
 assets/examples/      16 TrashNet sample photos
 model/                cnn.onnx (DABI 1.1), cnn-1.2.onnx (DABI 1.2), mobilenet.onnx (PyTorch checkpoints are not committed)
 src/                  preprocess, models, train, evaluate, evaluate_bins, export, export_web, variations
@@ -112,6 +114,16 @@ python -m http.server 8000
 ```
 
 Then open <http://localhost:8000/>.
+
+## Hosting
+
+The site runs on Cloudflare Pages. Every push to `main` goes live; other branches do not deploy. There is no real build: the build command, set in the Cloudflare project, copies the site files into `dist`.
+
+```sh
+mkdir dist && cp -r index.html explainer.html explainer assets model results dist && rm -f dist/model/*.pt
+```
+
+A new top-level file or folder that the site needs has to be added to that command.
 
 ## Reproduce
 

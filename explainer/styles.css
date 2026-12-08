@@ -8,6 +8,10 @@
    kleur (blik gaat in PMD); het krijgt het PMD-geel, plastic het PMD-oranje. Kleurenblind-scheiding
    gevalideerd (dataviz-validator, alle paren); elke bak heeft een zwarte omtrek en altijd zijn naam.
    Modellen zonder kleur: eigen CNN = doorgetrokken en dicht, MobileNet = gestippeld en open. */
+@font-face {
+  font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(vendor/JetBrainsMono-latin.woff2) format('woff2');
+}
 :root {
   color-scheme: light;
   --accent: #ef233c;      /* fel rood */
