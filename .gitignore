@@ -10,3 +10,6 @@ model/*.pt
 # De dataset staat buiten de repository; dit vangt een per ongeluk lokale kopie af.
 # Met / ervoor alleen in deze map, niet explainer/data/ (gegevens voor de site)
 /data/
+
+# Cloudflare: tijdelijke bestanden van wrangler
+.wrangler/

@@ -1,0 +1,6 @@
+{
+  "name": "does-ai-bin-it",
+  "compatibility_date": "2026-11-01",
+  // Static site without a build step; .assetsignore decides which files go online
+  "assets": { "directory": "." }
+}
