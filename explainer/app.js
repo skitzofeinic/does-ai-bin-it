@@ -7,7 +7,7 @@
 // berekende kansen voor de voorbeeldfoto's en schakelt uploads en schuifjes uit.
 
 import { preprocess, toRGB, brightness, boxBlur, MEAN, STD, DARK, REFERENCE_WIDTH } from './preprocess.js?v=2026-11-02';
-import { STRINGS, HTML_EN, ATTR_EN, NOTES_EN } from './i18n.js?v=2026-11-09b';
+import { STRINGS, HTML_EN, ATTR_EN, NOTES_EN } from './i18n.js?v=2026-12-08n';
 
 const GAME = document.body.dataset.page === 'spel';
 
@@ -732,7 +732,7 @@ function selectFilter(o) {
     <p class="filter-title">Filter #${String(o + 1).padStart(2, '0')}</p>
     <canvas width="${size}" height="${size}" class="pixelated filter-big" aria-label="${t('filterMapAria', o + 1)}"></canvas>
     <p class="fine">${t('reacts', fmtPct(map.active), map.active === 0)}</p>
-    <p class="fine">${t('pattern')}</p>
+    <ul class="explain">${t('pattern')}</ul>
     <div class="kernels">${kernels}</div>`;
   detail.querySelector('canvas').getContext('2d').putImageData(map.img, 0, 0);
 }

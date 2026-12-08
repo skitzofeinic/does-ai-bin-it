@@ -20,10 +20,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
-  <link rel="stylesheet" href="explainer/styles.css?v=2026-11-09b">
+  <link rel="stylesheet" href="explainer/styles.css?v=2026-12-08n">
   <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
   <!-- ?v=… : verhoog bij elke wijziging, anders kan een browser een oude app.js bij nieuwe HTML gebruiken -->
-  <script type="module" src="explainer/app.js?v=2026-11-09b"></script>
+  <script type="module" src="explainer/app.js?v=2026-12-08n"></script>
 </head>
 <body data-page="explainer">
   <header class="ide-top">
@@ -50,27 +50,25 @@
   <header class="hero field" id="top">
     <div class="hero-main">
       <div class="readme-head">
-        <p class="sec-label" aria-hidden="true">// 00 · README.md</p>
         <h1 class="giant" data-i18n="h1">Wat bakt<br>AI ervan?</h1>
       </div>
       <div class="hero-side">
-        <p class="lead" data-i18n="readmeLead">Je speelde net tegen drie AI's. Hier zie je hoe <b class="dabi">DABI</b>, een zelf getraind CNN, van foto naar bak komt, hoe vaak het klopt, en waar het misgaat. Twee versies, met MobileNet ter vergelijking.</p>
-        <nav class="toc" aria-labelledby="toc-title">
-          <p class="toc-title" id="toc-title" data-i18n="tocTitle">## Inhoud</p>
+        <p class="lead" data-i18n="readmeLead"><b class="dabi">DABI</b> is een klein neuraal netwerk dat vanaf nul is getraind om afval te herkennen. Hier zie je hoe het een foto verwerkt, hoe vaak het goed zit en welke fouten het maakt. Er zijn twee versies. Ter vergelijking doet ook MobileNet mee, een bestaand model.</p>
+        <nav class="toc" aria-label="Inhoud" data-i18n-attr="aria-label:tocLabel">
           <ol>
-            <li><a href="#machine"><span class="toc-file" data-i18n="tab_machine">kijk.py</span><span class="toc-desc" data-i18n="toc_machine">hoe het kijkt: pixels → filters → oordeel</span></a></li>
-            <li><a href="#data"><span class="toc-file" data-i18n="tab_data">data.csv</span><span class="toc-desc" data-i18n="toc_data">de <span data-fill="n-images">2.527</span> foto's waarvan het leerde</span></a></li>
+            <li><a href="#machine"><span class="toc-file" data-i18n="tab_machine">kijk.py</span><span class="toc-desc" data-i18n="toc_machine">van pixels naar oordeel</span></a></li>
+            <li><a href="#data"><span class="toc-file" data-i18n="tab_data">data.csv</span><span class="toc-desc" data-i18n="toc_data">de <span data-fill="n-images">2.527</span> foto's in de dataset</span></a></li>
             <li><a href="#toets"><span class="toc-file" data-i18n="tab_toets">resultaten.json</span><span class="toc-desc" data-i18n="toc_toets"><span data-fill="n-test">380</span> testfoto's, en DABI 1.1 tegen DABI 1.2</span></a></li>
-            <li><a href="#lab"><span class="toc-file" data-i18n="tab_lab">lab.js</span><span class="toc-desc" data-i18n="toc_lab">breek het: licht, draaien, vervagen</span></a></li>
-            <li><a href="#vertrouwen"><span class="toc-file" data-i18n="tab_vertrouwen">vertrouwen.md</span><span class="toc-desc" data-i18n="toc_vertrouwen">overtuigd in de verkeerde bak</span></a></li>
-            <li><a href="#rai"><span class="toc-file" data-i18n="tab_rai">responsible-ai.md</span><span class="toc-desc" data-i18n="toc_rai">wat eraan gedaan is</span></a></li>
+            <li><a href="#lab"><span class="toc-file" data-i18n="tab_lab">lab.js</span><span class="toc-desc" data-i18n="toc_lab">test het met ander licht, draaien en vervagen</span></a></li>
+            <li><a href="#vertrouwen"><span class="toc-file" data-i18n="tab_vertrouwen">vertrouwen.md</span><span class="toc-desc" data-i18n="toc_vertrouwen">fouten waar het heel zeker van was</span></a></li>
+            <li><a href="#rai"><span class="toc-file" data-i18n="tab_rai">responsible-ai.md</span><span class="toc-desc" data-i18n="toc_rai">bias, privacy en andere aandachtspunten</span></a></li>
           </ol>
         </nav>
         <div class="game-actions">
           <a class="button" href="#machine" data-i18n="readmeCta">Begin: hoe het kijkt</a>
-          <a class="button quiet" href="index.html" data-i18n="readmePlay">Speel opnieuw</a>
+          <a class="button quiet" href="index.html" data-i18n="readmePlay">Speel het spel</a>
         </div>
-        <p class="fine" data-i18n="heroFine">Lesvoorbeeld, geen afvalwijzer: wat in welke bak mag, verschilt per gemeente.</p>
+        <p class="fine" data-i18n="heroFine">Wat in welke bak mag, verschilt per gemeente. Kijk bij twijfel in de afvalwijzer.</p>
       </div>
     </div>
     <div class="hero-bins" id="hero-bins" aria-hidden="true"></div>
@@ -82,10 +80,9 @@
     <!-- 2 MACHINE -->
     <section class="chapter field" id="machine" aria-labelledby="machine-title">
       <div class="wrap">
-        <p class="sec-label" aria-hidden="true" data-i18n="sec_machine">// 02 · kijk.py</p>
         <div class="chapter-head">
           <h2 class="head" id="machine-title" data-i18n="machineTitle">Hoe het kijkt</h2>
-          <p class="lead" data-i18n="machineLead">Van foto naar oordeel in vier stappen. Dit is DABI 1.2, live op jouw foto.</p>
+          <p class="lead" data-i18n="machineLead">DABI 1.2 verwerkt een foto in vier stappen. Kies hieronder een foto om ze te volgen.</p>
         </div>
         <div class="strip" data-thumbs></div>
         <ol class="kijk">
@@ -94,10 +91,10 @@
             <div class="kijk-photo">
               <h3 data-i18n="step1"><span class="step">1</span> Foto</h3>
               <div class="stage-visual"><canvas id="stage-photo" data-i18n-attr="aria-label:stagePhotoAria" aria-label="De gekozen foto"></canvas></div>
-              <p class="fine" data-i18n="step1Fine">Wat jij ziet.</p>
+              <p class="fine" data-i18n="step1Fine">De foto zoals jij hem ziet.</p>
             </div>
             <div class="kijk-grid">
-              <h3 data-i18n="step2"><span class="step">2</span> Verkleind tot 128 × 128 pixels, en dan alleen getallen</h3>
+              <h3 data-i18n="step2"><span class="step">2</span> Verkleind tot 128 × 128 pixels</h3>
               <div class="pixel-panel">
                 <div class="stage-visual pixel-wrap">
                   <canvas id="pixel-canvas" width="128" height="128" class="pixelated" data-i18n-attr="aria-label:pixelCanvasAria" aria-label="128 bij 128 pixels; beweeg of tik om één pixel te bekijken"></canvas>
@@ -110,7 +107,7 @@
                     <canvas id="pixel-zoom" width="7" height="7" class="pixelated zoom" aria-hidden="true"></canvas>
                     <p class="fine" data-i18n="zoomFine">Ingezoomd: 7 × 7 pixels rond je cursor.</p>
                   </div>
-                  <p class="fine" data-i18n="pixelExplain">Eerst wordt je foto verkleind tot de korte kant 128 pixels is, en wordt het midden uitgesneden: wat daarbuiten valt, ziet het model niet. Elke pixel is dan <b>3 getallen</b>: hoeveel rood, groen en blauw (0 = niets, 255 = vol). 128 × 128 × 3 = <b>49.152 getallen</b>. Die worden rond 0 geschaald (min het gemiddelde, gedeeld door de spreiding), en daar schuiven de filters van stap 3 overheen. Meer krijgt het model niet: geen "fles" of "blik", alleen deze getallen.</p>
+                  <ul class="explain" data-i18n="pixelExplain"><li><b>Bijsnijden</b><span>De foto wordt een vierkant van 128 × 128 pixels. Wat erbuiten valt, ziet het model niet.</span></li><li><b>Kleuren</b><span>Elke pixel wordt 3 getallen: hoeveel rood, groen en blauw erin zit, van 0 tot 255.</span></li><li><b>Omrekenen</b><span>Elk getal wordt omgerekend naar een schaal rond 0. Dat staat hierboven onder "model krijgt".</span></li><li><b>Totaal</b><span>128 × 128 pixels × 3 kleuren = 49.152 getallen.</span></li></ul>
                 </div>
               </div>
             </div>
@@ -118,9 +115,11 @@
           <!-- 3: filters -->
           <li class="kijk-step">
             <h3 data-i18n="step3"><span class="step">3</span> Laag 1: 32 filters</h3>
-            <p class="fine kijk-intro" data-i18n="step3Intro">Elk filter is een raampje van 3 × 3 pixels dat over de foto schuift en één patroon zoekt, zoals een rand of een kleurovergang. Het model leerde ze zelf. Hoe lichter de kaart, hoe sterker het filter daar reageert. Klik op een kaart.</p>
             <div class="filters-panel">
-              <div id="feature-maps" class="feature-maps" role="group" data-i18n-attr="aria-label:mapsAria" aria-label="32 filterkaarten"></div>
+              <div class="filters-left">
+                <div id="feature-maps" class="feature-maps" role="group" data-i18n-attr="aria-label:mapsAria" aria-label="32 filterkaarten"></div>
+                <ul class="explain" data-i18n="step3Intro"><li><b>Filter</b><span>Een raampje van 3 × 3 pixels dat over de foto schuift en één patroon zoekt, zoals een rand of een kleurovergang.</span></li><li><b>Geleerd</b><span>Het model heeft deze 32 filters zelf geleerd tijdens het trainen.</span></li><li><b>Kaart</b><span>Laat zien waar het filter reageert. Hoe lichter, hoe sterker.</span></li><li><b>Probeer</b><span>Klik op een kaart om hem groter te zien.</span></li></ul>
+              </div>
               <aside class="filter-detail" id="filter-detail" aria-live="polite"></aside>
             </div>
           </li>
@@ -128,7 +127,7 @@
           <li class="kijk-step kijk-verdict">
             <div>
               <h3 data-i18n="step4"><span class="step">4</span> Oordeel</h3>
-              <p class="fine" data-i18n="step4Fine">Na laag 1 volgen nog vier lagen filters op steeds kleinere versies van het beeld. Daarna worden het vijf percentages, één per materiaal, en het hoogste wint. In het spel tellen plastic en metaal samen op tot PMD.</p>
+              <ul class="explain" data-i18n="step4Fine"><li><b>Meer lagen</b><span>Na laag 1 volgen nog vier lagen met filters. Het beeld wordt daarbij steeds kleiner.</span></li><li><b>Antwoord</b><span>Elk van de vijf materialen krijgt een percentage. Het hoogste wint.</span></li><li><b>In het spel</b><span>Plastic en metaal worden opgeteld, want die gaan samen in de PMD-bak.</span></li></ul>
             </div>
             <div class="verdict-visual" id="stage-verdict"></div>
           </li>
@@ -139,17 +138,16 @@
     <!-- 3 DATA -->
     <section class="chapter field" id="data" aria-labelledby="data-title">
       <div class="wrap">
-        <p class="sec-label" aria-hidden="true" data-i18n="sec_data">// 03 · data.csv</p>
         <div class="chapter-head">
-          <h2 class="head" id="data-title" data-i18n="dataTitle">Alles wat het zag</h2>
-          <p class="lead" data-i18n="dataLead"><span data-fill="n-images">2.527</span> foto's uit <a href="https://github.com/garythung/trashnet">TrashNet</a>. Eén vakje is één foto. Allemaal op wit papier, één voorwerp, iPhone.</p>
+          <h2 class="head" id="data-title" data-i18n="dataTitle">De foto's</h2>
+          <p class="lead" data-i18n="dataLead"><span data-fill="n-images">2.527</span> foto's van afval op wit papier, uit <a href="https://github.com/garythung/trashnet">TrashNet</a>. Elk vakje is een foto.</p>
         </div>
         <div class="bin-fill" id="bin-fill" role="img" data-i18n-attr="aria-label:binFillAria" aria-label="Aantal foto's per soort"></div>
         <div class="split" id="split"></div>
         <div class="learn">
           <div class="learn-head">
-            <h3 data-i18n="learnTitle">Zo leerde het</h3>
-            <p class="fine" data-i18n="learnFine">Validatiefoto's goed, per trainingsronde. Beide DABI-versies begonnen leeg; MobileNet kende al 1,2 miljoen andere foto's.</p>
+            <h3 data-i18n="learnTitle">Het trainen</h3>
+            <p class="fine" data-i18n="learnFine">Score per trainingsronde. MobileNet heeft een voorsprong, want het was al getraind op 1,2 miljoen andere foto's.</p>
             <div class="seg" id="curve-metric"></div>
           </div>
           <div class="legend" id="curve-legend"></div>
@@ -162,12 +160,11 @@
     <!-- 4 TOETS -->
     <section class="chapter field" id="toets" aria-labelledby="toets-title">
       <div class="wrap">
-        <p class="sec-label" aria-hidden="true" data-i18n="sec_toets">// 04 · resultaten.json</p>
         <div class="chapter-head">
           <h2 class="head" id="toets-title" data-i18n="toetsTitle">Resultaten</h2>
-          <p class="lead" data-i18n="toetsLead"><span data-fill="n-test">380</span> foto's die geen van de drie modellen eerder zag. Eén vakje per foto, gesorteerd per soort.</p>
+          <p class="lead" data-i18n="toetsLead">Getest op <span data-fill="n-test">380</span> foto's die de modellen nog niet kenden. Elk vakje is een foto.</p>
         </div>
-        <p class="fine results-note" data-i18n="toetsMobileNote">MobileNet begon met gewichten van 1,2 miljoen ImageNet-foto's en is daarna op dezelfde <span data-fill="n-train">1.768</span> afvalfoto's bijgetraind. DABI begon leeg. Het verschil komt dus grotendeels van die voorsprong, niet van een slimmer ontwerp.</p>
+        <p class="fine results-note" data-i18n="toetsMobileNote">MobileNet scoort het hoogst. Het was vooraf al getraind op 1,2 miljoen andere foto's.</p>
         <div class="legend marks">
           <span data-i18n="markOk"><i class="mark ok"></i>goed (kleur van de soort)</span>
           <span data-i18n="markWrong"><i class="mark wrong"></i>fout</span>
@@ -175,14 +172,14 @@
         </div>
         <div class="exam" id="exam"></div>
         <div class="results-block">
-          <h3 data-i18n="perTypeTitle">Hoe vaak goed, per soort</h3>
-          <p class="fine" data-i18n="perTypeFine">Van alle testfoto's van een soort: welk deel herkende elk model?</p>
+          <h3 data-i18n="perTypeTitle">Score per soort</h3>
+          <p class="fine" data-i18n="perTypeFine">Het deel van de testfoto's van elke soort dat het model herkende.</p>
           <div class="legend" id="class-legend"></div>
           <div class="class-bars" id="class-bars"></div>
         </div>
         <div class="results-block">
-          <h3 data-i18n="mistakesTitle">Waar gaat het mis?</h3>
-          <p class="fine" data-i18n="mistakesFine">De vier keer dat een soort het vaakst voor een andere soort werd aangezien.</p>
+          <h3 data-i18n="mistakesTitle">Meest gemaakte fouten</h3>
+          <p class="fine" data-i18n="mistakesFine">De vier verwisselingen die per model het vaakst voorkwamen.</p>
           <div class="mixups" id="mixups"></div>
         </div>
         <details class="more">
@@ -191,8 +188,8 @@
         </details>
         <!-- Verborgen tot results/evaluation_cnn-1.2.json geladen is -->
         <div class="results-block" id="versions-block">
-          <h3 data-i18n="versionsTitle">DABI 1.1 vs DABI 1.2</h3>
-          <p class="fine" data-i18n="versionsFine">Dezelfde <span data-fill="n-test">380</span> testfoto's. DABI 1.2 kreeg een vijfde laag filters en leerde met willekeurig weggevlakte stukjes, zodat het niet op één glimplek of etiket leunt. Wat dat opleverde, en wat het kostte:</p>
+          <h3 data-i18n="versionsTitle">DABI 1.1 en DABI 1.2 vergeleken</h3>
+          <p class="fine" data-i18n="versionsFine">Op dezelfde <span data-fill="n-test">380</span> testfoto's. DABI 1.2 heeft een extra laag filters. Ook werden bij het trainen willekeurige stukjes van de foto's leeggemaakt, zodat het model niet te veel op één detail let, zoals een etiket.</p>
           <div class="legend" id="version-legend"></div>
           <div class="versions" id="versions"></div>
         </div>
@@ -202,10 +199,9 @@
     <!-- 5 LAB -->
     <section class="chapter field" id="lab" aria-labelledby="lab-title">
       <div class="wrap">
-        <p class="sec-label" aria-hidden="true" data-i18n="sec_lab">// 05 · lab.js</p>
         <div class="chapter-head">
           <h2 class="head" id="lab-title" data-i18n="labTitle">Breek het</h2>
-          <p class="lead" data-i18n="labLead">Echt afval ligt niet op wit papier. Draai aan de knoppen.</p>
+          <p class="lead" data-i18n="labLead">De modellen kennen alleen foto's op wit papier. Verander de foto en kijk of ze het nog goed hebben.</p>
         </div>
         <div class="strip light" data-thumbs></div>
         <div class="lab">
@@ -230,7 +226,6 @@
     <!-- 6 ZEKER ≠ JUIST -->
     <section class="chapter field" id="vertrouwen" aria-labelledby="vertrouwen-title">
       <div class="wrap">
-        <p class="sec-label" aria-hidden="true" data-i18n="sec_vertrouwen">// 06 · vertrouwen.md</p>
         <div class="moment">
           <img id="moment-img" alt="Tijdschriftpagina vol kleurige plaatjes" src="assets/examples/paper93.jpg">
           <div>
@@ -246,53 +241,52 @@
     <!-- 7 RESPONSIBLE AI -->
     <section class="chapter field" id="rai" aria-labelledby="rai-title">
       <div class="wrap">
-        <p class="sec-label" aria-hidden="true" data-i18n="sec_rai">// 07 · responsible-ai.md</p>
         <div class="chapter-head">
           <h2 class="head" id="rai-title">Responsible AI</h2>
-          <p class="lead" data-i18n="raiLead">Hoe dit project verantwoord met AI omgaat: per principe wat er gevonden is, en wat eraan gedaan is.</p>
+          <p class="lead" data-i18n="raiLead">Zes aandachtspunten, met wat er in dit project naar voren kwam en wat ermee is gedaan.</p>
         </div>
         <div class="rai">
           <article class="rai-tile dark">
-            <p class="rai-kicker" data-i18n="rai1"><span>1</span>Datakwaliteit en bias</p>
+            <p class="rai-kicker" data-i18n="rai1">Datakwaliteit en bias</p>
             <div class="rai-bars" id="rai-bias-bars"></div>
             <p class="rai-text" id="rai-bias"></p>
             <p class="rai-did" id="rai-bias-did"></p>
             <a class="rai-link" href="#lab" data-i18n="rai1Link">Test het in het lab</a>
           </article>
           <article class="rai-tile">
-            <p class="rai-kicker" data-i18n="rai2"><span>2</span>Betrouwbaarheid</p>
+            <p class="rai-kicker" data-i18n="rai2">Betrouwbaarheid</p>
             <p class="rai-big alert" id="rai-trust-big"></p>
             <p class="rai-text" id="rai-trust"></p>
-            <p class="rai-did" data-i18n="rai2Did">Daarom toont deze site altijd alle vijf percentages, niet alleen het winnende label, en zet overtuigde fouten apart, in rood.</p>
+            <p class="rai-did" data-i18n="rai2Did">In het lab zie je daarom alle vijf percentages. Bij de resultaten zijn fouten met minstens 80% zekerheid rood.</p>
             <a class="rai-link" href="#vertrouwen" data-i18n="rai2Link">Bekijk de overtuigde fouten</a>
           </article>
           <article class="rai-tile">
-            <p class="rai-kicker" data-i18n="rai3"><span>3</span>Transparantie</p>
+            <p class="rai-kicker" data-i18n="rai3">Transparantie</p>
             <p class="rai-big" data-i18n="rai3Big">49.152 → 5</p>
-            <p class="rai-text" data-i18n="rai3Text">Een neuraal netwerk legt niet uit waaróm het kiest.</p>
-            <p class="rai-did" data-i18n="rai3Did">Daarom laat deze site elke stap zien, live op jouw foto: de pixels, de 32 echte filters met hun gewichten, en de vijf percentages.</p>
+            <p class="rai-text" data-i18n="rai3Text">Er gaan 49.152 getallen in en er komen 5 percentages uit. Waarom het model iets kiest, kun je daar niet aan zien.</p>
+            <p class="rai-did" data-i18n="rai3Did">Je kunt wel een deel van de tussenstappen bekijken: de pixels, de 32 filters van de eerste laag met hun gewichten, en de percentages.</p>
             <a class="rai-link" href="#machine" data-i18n="rai3Link">Kijk mee in het model</a>
           </article>
           <article class="rai-tile">
-            <p class="rai-kicker" data-i18n="rai4"><span>4</span>Privacy</p>
+            <p class="rai-kicker" data-i18n="rai4">Privacy</p>
             <p class="rai-big" data-i18n="rai4Big">0 foto's verstuurd</p>
-            <p class="rai-text" data-i18n="rai4Text">Een foto van thuis kan meer laten zien dan alleen afval.</p>
-            <p class="rai-did" data-i18n="rai4Did">Daarom draait het model in je browser. Er is geen server die je foto ziet of bewaart.</p>
+            <p class="rai-text" data-i18n="rai4Text">Op een foto van thuis kan meer staan dan alleen afval.</p>
+            <p class="rai-did" data-i18n="rai4Did">De modellen draaien in je browser, dus je foto wordt nergens naartoe gestuurd of bewaard.</p>
             <a class="rai-link" href="index.html#own" data-i18n="rai4Link">Test je eigen afval</a>
           </article>
           <article class="rai-tile dark">
-            <p class="rai-kicker" data-i18n="rai5"><span>5</span>Menselijke controle</p>
-            <p class="rai-big" data-i18n="rai5Big">Jij eerst.</p>
-            <p class="rai-text" data-i18n="rai5Text">Een AI-antwoord kan je eigen oordeel sturen, ook als het fout is.</p>
-            <p class="rai-did" data-i18n="rai5Did">Daarom kies je in het spel eerst zelf, voordat je de AI ziet. De site neemt nooit zelf een besluit en zegt erbij dat het een lesvoorbeeld is, geen afvalwijzer.</p>
+            <p class="rai-kicker" data-i18n="rai5">Menselijke controle</p>
+            <p class="rai-big" data-i18n="rai5Big">Eerst zelf kiezen</p>
+            <p class="rai-text" data-i18n="rai5Text">Als je eerst het antwoord van een AI ziet, neem je dat makkelijk over, ook als het fout is.</p>
+            <p class="rai-did" data-i18n="rai5Did">In het spel zie je de antwoorden van de AI's pas nadat je zelf hebt gekozen. Gebruik de site niet als afvalwijzer.</p>
             <a class="rai-link" href="index.html" data-i18n="rai5Link">Speel tegen de AI</a>
           </article>
           <article class="rai-tile">
-            <p class="rai-kicker" data-i18n="rai6"><span>6</span>Duurzaamheid</p>
+            <p class="rai-kicker" data-i18n="rai6">Duurzaamheid</p>
             <p class="rai-big" id="rai-green-big"></p>
             <p class="rai-text" id="rai-green"></p>
             <p class="rai-did" id="rai-green-did"></p>
-            <a class="rai-link" href="#data" data-i18n="rai6Link">Zie hoe het leerde</a>
+            <a class="rai-link" href="#data" data-i18n="rai6Link">Bekijk het trainen</a>
           </article>
         </div>
       </div>
@@ -301,64 +295,63 @@
     <!-- 8 VRAGEN -->
     <section class="chapter field" id="vragen" aria-labelledby="vragen-title">
       <div class="wrap faq-wrap">
-        <p class="sec-label" aria-hidden="true" data-i18n="sec_vragen">// 08 · vragen.md</p>
         <h2 class="head" id="vragen-title" data-i18n="vragenTitle">Meer weten</h2>
         <div class="faq">
           <div class="faq-group">
             <h3 class="faq-group-title" data-i18n="faqGroupBasics">De basis</h3>
             <details name="faq">
               <summary data-i18n="faqCnnQ">Wat is een CNN?</summary>
-              <p data-i18n="faqCnnA">Een convolutioneel neuraal netwerk: een model dat een foto bekijkt met kleine filters van 3 × 3 pixels die eroverheen schuiven. De eerste laag vindt randen en kleurovergangen, latere lagen combineren die tot vormen en structuren, zoals glans of een etiket. Aan het eind komen er vijf percentages uit, één per bak. Niemand programmeert die filters: het model leert ze zelf uit voorbeelden. In "Hoe het kijkt" zie je de echte filters van de eerste laag.</p>
+              <p data-i18n="faqCnnA">Een convolutioneel neuraal netwerk is een model dat een foto verwerkt met kleine filters die eroverheen schuiven. De eerste laag reageert op randen en kleurovergangen. Latere lagen combineren die tot vormen en structuren. Hier komen er aan het eind vijf percentages uit, één per materiaal. De filters worden niet geprogrammeerd, het model leert ze van voorbeelden. Die van de eerste laag kun je bekijken bij "Hoe het kijkt".</p>
             </details>
             <details name="faq">
               <summary data-i18n="faqDabiQ">Wat is DABI?</summary>
-              <p data-i18n="faqDabiA">DABI staat voor Does AI Bin It: het CNN van dit project, vanaf nul getraind op alleen de <span data-fill="n-train">1.768</span> trainingsfoto's. DABI 1.1 heeft vier lagen filters en zo'n 390.000 getallen om te leren. DABI 1.2 heeft vijf lagen, zo'n 980.000 getallen, en leerde met willekeurig weggevlakte stukjes. DABI 1.2 is het model in "Hoe het kijkt" en het lab.</p>
+              <p data-i18n="faqDabiA">DABI staat voor Does AI Bin It. Het is het CNN van dit project, vanaf nul getraind op <span data-fill="n-train">1.768</span> foto's. DABI 1.1 heeft vier lagen filters en zo'n 390.000 parameters. DABI 1.2 heeft er vijf en zo'n 980.000 parameters. Bij het trainen van DABI 1.2 werden ook willekeurige stukjes van de foto's leeggemaakt. "Hoe het kijkt" gaat over DABI 1.2.</p>
             </details>
             <details name="faq">
               <summary data-i18n="faqMobileQ">Wat is MobileNet, en waarom is het beter?</summary>
-              <p data-i18n="faqMobileA">MobileNetV3-Small is een bekend klein beeldmodel van Google, gemaakt om op telefoons te draaien. Het is vooraf getraind op ImageNet: 1,2 miljoen foto's in 1.000 categorieën, van honden tot auto's. Voor dit project is de laatste laag vervangen door de vijf materialen, en is het hele model 15 rondes bijgetraind op dezelfde afvalfoto's als DABI, met dezelfde instellingen. Het begint dus met een grote voorsprong: het weet al hoe randen, glans en vormen eruitzien. Daarom staat het hier ter vergelijking, niet als tegenstander op gelijke voet.</p>
+              <p data-i18n="faqMobileA">MobileNetV3-Small is een klein beeldmodel van Google, gemaakt voor telefoons. Het is vooraf getraind op ImageNet, met 1,2 miljoen foto's in 1.000 categorieën. Voor dit project is de laatste laag vervangen en het hele model 15 rondes bijgetraind op dezelfde afvalfoto's als DABI. Het kon dus al randen, glans en vormen herkennen voordat het afval zag. Daardoor is de vergelijking met DABI niet helemaal eerlijk.</p>
             </details>
             <details name="faq">
-              <summary data-i18n="faqSplitQ">Wat is het verschil tussen leren, kiezen en toetsen?</summary>
-              <p data-i18n="faqSplitA">De <span data-fill="n-images">2.527</span> foto's zijn één keer vast verdeeld. Van <span data-fill="n-train">1.768</span> foto's leert het model. Met <span data-fill="n-val">379</span> foto's worden keuzes gemaakt, zoals welke trainingsronde de beste is. De laatste <span data-fill="n-test">380</span> worden pas aan het eind gebruikt, één keer per model: daar komen alle scores op deze pagina vandaan. Zo meet je hoe het model het doet op foto's die het echt nog nooit zag.</p>
+              <summary data-i18n="faqSplitQ">Hoe zijn de foto's verdeeld?</summary>
+              <p data-i18n="faqSplitA">De <span data-fill="n-images">2.527</span> foto's zijn één keer verdeeld in drie groepen. Het model leert van <span data-fill="n-train">1.768</span> foto's. Met <span data-fill="n-val">379</span> andere is bijvoorbeeld de beste trainingsronde gekozen. De laatste <span data-fill="n-test">380</span> zijn alleen gebruikt voor de eindtest, en daar komen de scores op deze pagina vandaan.</p>
             </details>
           </div>
           <div class="faq-group">
             <h3 class="faq-group-title" data-i18n="faqGroupWrong">Waarom het misgaat</h3>
             <details name="faq">
               <summary data-i18n="faqGlassQ">Waarom ziet het plastic zo vaak aan voor glas?</summary>
-              <p data-i18n="faqGlassA">Allebei kunnen doorzichtig zijn, glanzen en de vorm van een fles hebben. Het verschil zit in details: hoe dik de wand is, hoe het licht erdoor breekt, de schroefdraad. Op 128 × 128 pixels blijft daar weinig van over, zeker als het voorwerp klein in beeld is. En doorzichtige plastic bakjes en eierdozen zitten amper in de trainingsfoto's. DABI 1.1 zag <span data-fill="pg-11">12</span> van de <span data-fill="n-plastic-test">73</span> plastic testfoto's aan voor glas, DABI 1.2 <span data-fill="pg-12">8</span> en MobileNet <span data-fill="pg-mob">4</span>. Een vijfde laag filters en het wegvlakken van stukjes hielpen dus, maar losten het niet op.</p>
+              <p data-i18n="faqGlassA">Beide kunnen doorzichtig en glanzend zijn en de vorm van een fles hebben. Het verschil zit in details zoals de dikte van de wand, en daar blijft op 128 × 128 pixels weinig van over. Doorzichtige plastic bakjes komen ook bijna niet voor in de trainingsfoto's. Van de <span data-fill="n-plastic-test">73</span> plastic testfoto's zag DABI 1.1 er <span data-fill="pg-11">12</span> aan voor glas, DABI 1.2 <span data-fill="pg-12">8</span> en MobileNet <span data-fill="pg-mob">4</span>.</p>
             </details>
             <details name="faq">
               <summary data-i18n="faq1Q">Waarom is restafval het moeilijkst?</summary>
-              <p data-i18n="faq1A">Er zijn maar <span data-fill="n-trash">137</span> foto's van, tegen <span data-fill="n-paper">997</span> van papier en karton. Fouten op restafval telden bij het trainen zwaarder mee, maar meer voorbeelden is daar geen vervanging voor.</p>
+              <p data-i18n="faq1A">Er zijn maar <span data-fill="n-trash">137</span> foto's van restafval, tegen <span data-fill="n-paper">997</span> van papier en karton. Bij het trainen telden fouten op restafval zwaarder mee, maar dat maakt het tekort aan voorbeelden niet goed.</p>
             </details>
             <details name="faq">
               <summary data-i18n="faqSettingQ">Waarom gaat het mis bij ander licht, een wazige foto of een donkere tafel?</summary>
-              <p data-i18n="faqSettingA">Alle trainingsfoto's zijn op wit papier genomen, in vergelijkbaar licht. Het model heeft dus nooit geleerd dat de achtergrond en de belichting er niet toe doen. Op de testfoto's zoals ze zijn, heeft DABI 1.2 <span data-fill="v-white">79%</span> goed. Met half zoveel licht zakt dat naar <span data-fill="v-half">56%</span>, iets wazig (straal 4) naar <span data-fill="v-blur">56%</span>, en op een donkere tafel (foto op 75%) naar <span data-fill="v-dark">60%</span>. Probeer het zelf in het lab.</p>
+              <p data-i18n="faqSettingA">Alle trainingsfoto's zijn op wit papier genomen, in vergelijkbaar licht. Andere omstandigheden kent het model niet. Op de gewone testfoto's heeft DABI 1.2 <span data-fill="v-white">79%</span> goed. Met half zoveel licht is dat <span data-fill="v-half">56%</span>, met een wazige foto (straal 4) <span data-fill="v-blur">56%</span> en op een donkere tafel (foto op 75%) <span data-fill="v-dark">60%</span>. In het lab kun je het zelf proberen.</p>
             </details>
             <details name="faq">
               <summary data-i18n="faqMixedQ">Wat als iets uit meerdere materialen bestaat?</summary>
-              <p data-i18n="faqMixedA">Het model geeft één soort voor de hele foto. Wat het grootst in beeld is of het meest opvalt, wint. Een gewatteerde envelop is papier met plastic noppen, en alle drie de modellen zeiden papier en karton. Een blik met een papieren etiket noemden beide DABI's plastic, en MobileNet glas. In het echt haal je zulke dingen uit elkaar, of kijk je in de afvalwijzer.</p>
+              <p data-i18n="faqMixedA">Het model geeft één antwoord voor de hele foto. Een gewatteerde envelop van papier met plastic noppen noemden alle drie de modellen papier en karton. Een blik met een papieren etiket was volgens beide DABI's plastic en volgens MobileNet glas. In het echt haal je de materialen uit elkaar, of je kijkt in de afvalwijzer.</p>
             </details>
             <details name="faq">
               <summary data-i18n="faqSureQ">Waarom is het zo zeker als het fout zit?</summary>
-              <p data-i18n="faqSureA">De vijf percentages tellen altijd op tot 100%: het model moet kiezen en kan geen "weet ik niet" zeggen. Het leerde alleen om het juiste antwoord zo hoog mogelijk te zetten, niet om eerlijk te zijn over twijfel. Bij een foto die op niets lijkt wat het kent, kan het dus net zo stellig zijn als bij een makkelijke. Daarom laat deze site altijd alle vijf percentages zien.</p>
+              <p data-i18n="faqSureA">De vijf percentages tellen altijd op tot 100%, dus het model kan niet aangeven dat het iets niet weet. Het heeft ook niet geleerd om twijfel aan te geven. Daardoor kan het bij een foto die op niets bekends lijkt toch een hoog percentage geven.</p>
             </details>
           </div>
           <div class="faq-group">
             <h3 class="faq-group-title" data-i18n="faqGroupMore">Goed om te weten</h3>
             <details name="faq">
               <summary data-i18n="faqDutchQ">Op welk afvalsysteem is dit gebaseerd?</summary>
-              <p data-i18n="faqDutchA">Op het Nederlandse. Het spel heeft vier bakken: papier en karton, glas, PMD (plastic, metaal en drinkpakken) en restafval, in de officiële kleuren en met de namen van Rijkswaterstaat. Die zijn opgesteld zodat afvalscheiding er overal in Nederland hetzelfde uitziet. Wat er precies in welke bak mag, verschilt wel per gemeente: sommige halen plastic achteraf uit het restafval, andere hebben aparte bakken. GFT (groente, fruit en tuinafval) zit er nog niet in, want in de foto's waarvan het model leerde, staan geen etensresten.</p>
+              <p data-i18n="faqDutchA">Het Nederlandse. Het spel heeft vier bakken: papier en karton, glas, PMD (plastic, metaal en drinkpakken) en restafval. De namen en kleuren zijn die van Rijkswaterstaat. Wat er precies in welke bak mag, verschilt per gemeente. GFT zit er niet in, omdat er geen etensresten in de dataset zitten.</p>
             </details>
             <details name="faq">
               <summary data-i18n="faqMetalQ">Waarom heeft metaal een andere kleur dan in het spel?</summary>
-              <p data-i18n="faqMetalA">In het spel gaan plastic en metaal samen in de oranje PMD-bak, zoals in de meeste gemeenten. In deze uitleg tellen we per materiaal, om te laten zien wat het model echt herkent: dan moet je plastic en metaal uit elkaar kunnen houden. Metaal heeft geen eigen officiële kleur, want blik hoort bij PMD. Daarom is metaal hier roze, een kleur die in de officiële set van Rijkswaterstaat niet voorkomt, zodat niemand denkt dat er een roze bak bestaat. Alle andere kleuren zijn de officiële.</p>
+              <p data-i18n="faqMetalA">In het spel hoort metaal bij de oranje PMD-bak. In deze uitleg staan plastic en metaal apart, dus had metaal een eigen kleur nodig. Daar is geen officiële kleur voor. Het is roze geworden, omdat geen enkele officiële bak die kleur heeft.</p>
             </details>
             <details name="faq">
-              <summary data-i18n="faq2Q">Vijf soorten, vier bakken?</summary>
-              <p data-i18n="faq2A">Het model herkent vijf materialen: papier en karton, glas, plastic, metaal en restafval. Maar in de meeste gemeenten gaan plastic, metaal (blik) en drinkpakken samen in de PMD-bak. Daarom heeft het spel vier bakken: kiest een model plastic of metaal, dan is dat PMD, en hoe zeker het van PMD is, is de som van die twee percentages. Elders haalt de verwerker plastic achteraf uit het restafval, en een gebruikte tissue is papier maar hoort bij het restafval. GFT, batterijen of elektronica kent het model niet eens: het kiest altijd een van de vijf materialen. De kleuren zijn de officiële kleuren van Rijkswaterstaat. Twijfel je, kijk dan in de afvalwijzer van je gemeente. In deze uitleg zie je wat het model echt herkent, per materiaal: zet het metaal bij plastic, dan telt dat hier als fout. In het spel telt alleen de bak, en dan is het goed.</p>
+              <summary data-i18n="faq2Q">Waarom vijf soorten en maar vier bakken?</summary>
+              <p data-i18n="faq2A">Het model herkent vijf materialen, maar in de meeste gemeenten gaan plastic en metaal (blik) samen in de PMD-bak. In het spel worden die twee percentages daarom opgeteld. Noemt het model metaal plastic, dan is dat in het spel goed en in deze uitleg fout. Andere soorten afval, zoals GFT, batterijen en elektronica, kent het model niet. Het kiest dan toch een van de vijf.</p>
             </details>
             <details name="faq">
               <summary data-i18n="faq3Q">Rekent je browser hetzelfde als Python?</summary>
@@ -372,27 +365,26 @@
     <!-- 9 OVER -->
     <section class="chapter field" id="over" aria-labelledby="over-title">
       <div class="wrap">
-        <p class="sec-label" aria-hidden="true" data-i18n="sec_over">// 09 · colofon.md</p>
         <div class="colofon">
           <div class="colofon-text">
             <h2 class="head" id="over-title" data-i18n="overTitle">Waarom het gemaakt is</h2>
-            <p class="story" data-i18n="story">Een persoonlijk project. De vraag: hoe goed herkent een model dat vanaf nul getraind is afval, en vooral, waar gaat het mis?</p>
+            <p class="story" data-i18n="story">Dit is een persoonlijk project. De vraag was hoe goed een model dat je vanaf nul traint afval kan herkennen, en waar het fout gaat.</p>
             <h3 data-i18n="howTitle">Zo is het gemaakt</h3>
             <ol class="how">
-              <li data-i18n="how1"><b>Data</b><span><span data-fill="n-images">2.527</span> foto's uit TrashNet, papier en karton samengevoegd tot vijf soorten, en vast verdeeld: 70% om van te leren, 15% om instellingen te kiezen, 15% om te toetsen.</span></li>
-              <li data-i18n="how2"><b>Trainen</b><span>DABI (Does AI Bin It), een compact CNN, vanaf nul getraind in PyTorch. DABI 1.1 heeft vier lagen filters; DABI 1.2 vijf, en leerde met weggevlakte stukjes. Ter vergelijking een voorgetraind MobileNet, dat ImageNet al kende, kort bijgetraind op dezelfde foto's.</span></li>
-              <li data-i18n="how3"><b>Toetsen</b><span>Elke score op deze pagina is gemeten op <span data-fill="n-test">380</span> testfoto's die geen van de modellen eerder zag.</span></li>
-              <li data-i18n="how4"><b>In je browser</b><span>Alle drie de modellen omgezet naar ONNX en uitgevoerd met ONNX Runtime Web, met tot op de pixel dezelfde voorbewerking als in Python.</span></li>
+              <li data-i18n="how1"><b>Data</b><span><span data-fill="n-images">2.527</span> foto's uit TrashNet. Papier en karton zijn samengevoegd, zodat er vijf soorten zijn. 70% is om van te leren, 15% om instellingen te kiezen en 15% om te testen.</span></li>
+              <li data-i18n="how2"><b>Trainen</b><span>DABI 1.1 en DABI 1.2 zijn vanaf nul getraind in PyTorch. MobileNet was al voorgetraind en is kort bijgetraind op dezelfde foto's.</span></li>
+              <li data-i18n="how3"><b>Testen</b><span>Alle drie de modellen zijn getest op dezelfde <span data-fill="n-test">380</span> foto's, die ze nog niet kenden.</span></li>
+              <li data-i18n="how4"><b>In je browser</b><span>De modellen zijn omgezet naar ONNX en draaien met ONNX Runtime Web. Foto's worden op dezelfde manier voorbewerkt als in Python.</span></li>
             </ol>
-            <a class="story-end" href="index.html" data-i18n="storyEnd">Speel nog een keer.</a>
+            <a class="story-end" href="index.html" data-i18n="storyEnd">Speel het spel</a>
           </div>
           <aside class="tldr" aria-label="Samenvatting" data-i18n-attr="aria-label:tldrAria">
             <p class="tldr-tab">tl;dr</p>
             <ul>
               <li data-i18n="tldr1">Persoonlijk project</li>
-              <li data-i18n="tldr2">DABI: eigen CNN, vanaf nul</li>
-              <li data-i18n="tldr3">Tegen MobileNet: ImageNet-gewichten, bijgetraind op afval</li>
-              <li data-i18n="tldr4"><span data-fill="n-images">2.527</span> foto's, <span data-fill="n-test">380</span> om te toetsen</li>
+              <li data-i18n="tldr2">DABI is vanaf nul getraind</li>
+              <li data-i18n="tldr3">MobileNet was voorgetraind en is bijgetraind op afval</li>
+              <li data-i18n="tldr4"><span data-fill="n-images">2.527</span> foto's, waarvan <span data-fill="n-test">380</span> om te testen</li>
               <li data-i18n="tldr5">Draait in je browser</li>
             </ul>
           </aside>

@@ -1,0 +1,9 @@
+# Only the files the site loads go online
+/*
+!/index.html
+!/explainer.html
+!/explainer
+!/assets
+!/model
+/model/*.pt
+!/results
